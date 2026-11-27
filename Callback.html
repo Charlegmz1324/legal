@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Autorización TikTok</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; line-height: 1.5; }
+    .box { background: #f4f4f5; padding: 15px; border-radius: 8px; word-break: break-all; font-family: monospace; margin: 15px 0; border: 1px solid #d4d4d8; }
+    button { background: #111827; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #374151; }
+  </style>
+</head>
+<body>
+  <h1>Autorización TikTok</h1>
+  <p>Si llegaste aquí después de autorizar la app, copia el valor que aparece después de <code>code=</code> en la barra de direcciones del navegador. Ese código se usa una sola vez para completar la autorización.</p>
+  
+  <div class="box" id="code-box">Esperando parámetro code= en la URL...</div>
+  <button onclick="copiarCodigo()">Copiar código</button>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const box = document.getElementById("code-box");
+    if (code) {
+      box.textContent = code;
+    }
+    function copiarCodigo() {
+      if (code) {
+        navigator.clipboard.writeText(code);
+        alert("Código copiado al portapapeles");
+      }
+    }
+  </script>
+</body>
+</html>
